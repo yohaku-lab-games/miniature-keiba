@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ミニチュア競馬 — 芝 2,400m</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     /* =========================================================
@@ -36,7 +39,7 @@
       --danger: #DC2626;
       --danger-soft: #FEE2E2;
 
-      --font-sans: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", "Inter", system-ui, -apple-system, sans-serif;
+      --font-sans: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, -apple-system, sans-serif;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.10);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.16);
       --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.24);
@@ -774,6 +777,8 @@
       position: absolute;
       top: 42%;
       left: 50%;
+      width: max-content;
+      max-width: calc(100vw - 24px);
       transform: translate(-50%, -50%) scale(0.9);
       pointer-events: none;
       z-index: 20;
@@ -787,14 +792,20 @@
     }
 
     .banner-chip {
-      padding: var(--space-3) var(--space-6);
-      border-radius: var(--radius-pill);
+      padding: 14px 26px;
+      border-radius: 28px;
       background: var(--surface-cream);
       color: var(--ink-primary);
-      font-size: clamp(28px, 6vw, 48px);
+      font-size: clamp(22px, 6.2vw, 40px);
       font-weight: 900;
+      line-height: 1.2;
       box-shadow: var(--shadow-lg);
       border: 3px solid #D97706;
+    }
+
+    #banner-text {
+      white-space: nowrap;
+      word-break: keep-all;
     }
 
     .photo-badge {
@@ -1721,9 +1732,12 @@
     }
 
     .banner-sub {
-      color: #CBD5E1;
-      margin-top: 4px;
+      color: #E2E8F0;
+      margin-top: 6px;
+      font-size: clamp(12px, 3.4vw, 14px);
       line-height: 1.45;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     /* Ultra-Stylish, Silky-Smooth GPU Rhythm Gate Reticle */
@@ -4101,7 +4115,7 @@
             sfx.tone(1046, 0.14, 'triangle', 0.18, 1568);
             triggerFlash();
             if (ui.gateRhythm) ui.gateRhythm.classList.remove('visible');
-            showBanner('🌟 神スタート！', 'ジャスト一致！ロケット発進！', '#F59E0B');
+            showBanner('🌟 神スタート！', '<span class="ib">ジャスト一致！</span> <span class="ib">ロケット発進！</span>', '#F59E0B');
             setTicker(`🌟 ${player.name}、完璧なリズムで神スタート！`);
             spawnTapRipple(clientX, clientY, '🌟 PERFECT!', true);
           } else if (!state.gateStartChecked && state.countdownTimer <= 0.185) {
@@ -4110,7 +4124,7 @@
             player.boostVel = Math.min(5.4, player.boostVel + 1.1);
             sfx.tone(880, 0.12, 'triangle', 0.16, 1318);
             if (ui.gateRhythm) ui.gateRhythm.classList.remove('visible');
-            showBanner('✨ 好スタート！', 'ナイス反応で好位置へ！', '#10B981');
+            showBanner('✨ 好スタート！', '<span class="ib">ナイス反応で</span><span class="ib">好位置へ！</span>', '#10B981');
             setTicker(`✨ ${player.name}、好スタートを切った！`);
             spawnTapRipple(clientX, clientY, '✨ GOOD!');
           } else if (!state.gateStartChecked && state.countdownTimer > 0.185 && state.countdownTimer < 1.15) {
@@ -4119,7 +4133,7 @@
             player.boostVel = -1.1;
             sfx.playTired();
             if (ui.gateRhythm) ui.gateRhythm.classList.remove('visible');
-            showBanner('💦 フライング出遅れ', 'リングが重なる瞬間を待とう！', '#DC2626');
+            showBanner('💦 フライング', '<span class="ib">リングが重なる瞬間を</span><span class="ib">待とう！</span>', '#DC2626');
             setTicker(`あっと${player.name}、早押しフライングで出遅れた！`);
             spawnTapRipple(clientX, clientY, '💦 EARLY');
           }
@@ -4136,7 +4150,7 @@
             player.boostVel = Math.min(6.2, player.boostVel + 2.1);
             sfx.tone(1046, 0.14, 'triangle', 0.18, 1568);
             triggerFlash();
-            showBanner('🌟 神スタート！', 'ジャスト一致！ロケット発進！', '#F59E0B');
+            showBanner('🌟 神スタート！', '<span class="ib">ジャスト一致！</span> <span class="ib">ロケット発進！</span>', '#F59E0B');
             setTimeout(() => { if (state.phase === 'racing') hideBanner(); }, 950);
             setTicker(`🌟 ${player.name}、完璧なリズムで神スタート！`);
             spawnTapRipple(clientX, clientY, '🌟 PERFECT!', true);
@@ -4144,13 +4158,13 @@
             state.startQuality = 'great';
             player.boostVel = Math.min(5.4, player.boostVel + 1.1);
             sfx.tone(880, 0.12, 'triangle', 0.16, 1318);
-            showBanner('✨ 好スタート！', 'ナイス反応で好位置へ！', '#10B981');
+            showBanner('✨ 好スタート！', '<span class="ib">ナイス反応で</span><span class="ib">好位置へ！</span>', '#10B981');
             setTimeout(() => { if (state.phase === 'racing') hideBanner(); }, 850);
             setTicker(`✨ ${player.name}、好スタートを切った！`);
             spawnTapRipple(clientX, clientY, '✨ GOOD!');
           } else {
             state.startQuality = 'normal';
-            showBanner('スタート', '五分の発馬！ここからの駆け引きだ', '#64748B');
+            showBanner('スタート！', '<span class="ib">五分の発馬！</span> <span class="ib">ここから勝負だ</span>', '#64748B');
             setTimeout(() => { if (state.phase === 'racing') hideBanner(); }, 700);
             spawnTapRipple(clientX, clientY, 'OK');
           }
@@ -4434,7 +4448,7 @@
          ========================================================= */
       function showBanner(text, subText, borderHex) {
         ui.bannerText.textContent = text;
-        ui.bannerSub.textContent = subText || '';
+        ui.bannerSub.innerHTML = subText || '';
         ui.bannerSub.style.display = subText ? 'block' : 'none';
         ui.bannerChip.style.borderColor = borderHex || '#D97706';
         ui.centerBanner.classList.add('visible');
@@ -4615,164 +4629,383 @@
         c.height = 675;
         const g = c.getContext('2d');
 
-        // 1. Sleek JRA GI Time-Attack Obsidian & Emerald Broadcast Backdrop
-        const bg = g.createLinearGradient(0, 0, 1200, 675);
-        bg.addColorStop(0, '#07131E');
-        bg.addColorStop(0.55, '#0B2B26');
-        bg.addColorStop(1, '#071018');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, 1200, 675);
+        const F_JP = '"M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
+        const F_NUM = '"Fredoka", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif';
+        const isWin = res.rank === 1;
+        const accent = res.horse.silk || '#F59E0B';
 
-        // Subtle Diagonal Speed Stripes
-        g.fillStyle = 'rgba(255, 255, 255, 0.03)';
-        for (let sx = -180; sx < 1420; sx += 84) {
+        // 1. Bright Sunny Pastel Sky + Miniature Turf Diorama Backdrop
+        const sky = g.createLinearGradient(0, 0, 0, 420);
+        sky.addColorStop(0, '#BCEBFF');
+        sky.addColorStop(0.58, '#E3F8FF');
+        sky.addColorStop(1, '#FFFDF3');
+        g.fillStyle = sky;
+        g.fillRect(0, 0, 1200, 420);
+
+        // Soft warm sun glow (top-left)
+        const sunGlow = g.createRadialGradient(130, 80, 10, 130, 80, 260);
+        sunGlow.addColorStop(0, 'rgba(255, 244, 184, 0.85)');
+        sunGlow.addColorStop(1, 'rgba(255, 244, 184, 0)');
+        g.fillStyle = sunGlow;
+        g.fillRect(0, 0, 420, 340);
+
+        // Fluffy toy clouds
+        function drawCloud(cx, cy, sc) {
+          g.save();
+          g.fillStyle = 'rgba(255, 255, 255, 0.88)';
           g.beginPath();
-          g.moveTo(sx, 0);
-          g.lineTo(sx + 38, 0);
-          g.lineTo(sx - 130, 675);
-          g.lineTo(sx - 168, 675);
-          g.closePath();
+          g.arc(cx, cy, 34 * sc, 0, Math.PI * 2);
+          g.arc(cx + 34 * sc, cy - 12 * sc, 42 * sc, 0, Math.PI * 2);
+          g.arc(cx + 72 * sc, cy, 32 * sc, 0, Math.PI * 2);
+          g.arc(cx + 36 * sc, cy + 12 * sc, 34 * sc, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+        drawCloud(88, 92, 0.95);
+        drawCloud(965, 76, 1.05);
+        drawCloud(610, 56, 0.72);
+
+        // Lush Miniature Turf Meadow (bottom 40%)
+        const turf = g.createLinearGradient(0, 396, 0, 675);
+        turf.addColorStop(0, '#66D05A');
+        turf.addColorStop(0.55, '#4FBE47');
+        turf.addColorStop(1, '#3CA638');
+        g.fillStyle = turf;
+        g.fillRect(0, 396, 1200, 279);
+
+        // Subtle sunlit mowed lawn stripes
+        g.fillStyle = 'rgba(255, 255, 255, 0.09)';
+        for (let sx = 0; sx < 1200; sx += 120) {
+          g.fillRect(sx, 396, 60, 279);
+        }
+
+        // Cute white miniature pasture fence along horizon
+        g.fillStyle = 'rgba(34, 110, 42, 0.18)';
+        g.fillRect(0, 396, 1200, 10);
+        g.fillStyle = '#FFFFFF';
+        g.fillRect(0, 370, 1200, 10);
+        g.fillRect(0, 388, 1200, 8);
+        for (let fx = 28; fx < 1200; fx += 72) {
+          g.beginPath();
+          g.roundRect(fx, 358, 14, 46, 5);
           g.fill();
         }
 
-        // Top Gold-Trimmed Broadcast Header
-        g.fillStyle = 'rgba(9, 14, 26, 0.92)';
-        g.fillRect(0, 0, 1200, 74);
-        g.fillStyle = '#F59E0B';
-        g.fillRect(0, 72, 1200, 4);
+        // Playful pastel sparkles / confetti dots in sky
+        const dots = isWin
+          ? [
+              [52, 220, 9, '#FBBF24'], [1148, 210, 10, '#FB7185'], [1124, 315, 7, '#34D399'],
+              [78, 320, 7, '#60A5FA'], [470, 44, 8, '#FBBF24'], [835, 48, 9, '#FB7185'],
+              [220, 48, 7, '#34D399'], [1152, 130, 8, '#FBBF24']
+            ]
+          : [
+              [60, 235, 7, '#FBBF24'], [1142, 220, 8, '#93C5FD'], [1120, 320, 6, '#F9A8D4'],
+              [84, 322, 6, '#6EE7B7'], [840, 48, 7, '#FDE047']
+            ];
+        dots.forEach(([dx, dy, dr, col]) => {
+          g.fillStyle = col;
+          g.beginPath();
+          g.arc(dx, dy, dr, 0, Math.PI * 2);
+          g.fill();
+        });
 
-        g.fillStyle = '#FDE68A';
-        g.font = '900 26px sans-serif';
-        g.fillText('🏆 GI ミニチュア競馬  芝 2,400m  公式タイムアタック記録', 42, 47);
-
-        // Right Difficulty & New Record Pill
-        g.textAlign = 'right';
-        g.fillStyle = res.isNewBest ? '#FDE047' : '#94A3B8';
-        g.font = '900 22px sans-serif';
-        g.fillText(res.isNewBest ? `🎉 自己ベスト更新！ ｜ 難易度：${res.diffLabel}` : `難易度：${res.diffLabel} ｜ ${res.scenarioLabel}`, 1158, 46);
-        g.textAlign = 'left';
-
-        // 2. HUGE Center-Top OFFICIAL TIME HERO BOARD (Instant Scroll-Stopper on X Timeline!)
-        g.fillStyle = '#090E1A';
+        // 2. Warm Cream Collectible Card (Centerpiece)
+        g.save();
+        g.shadowColor = 'rgba(28, 92, 38, 0.24)';
+        g.shadowBlur = 32;
+        g.shadowOffsetY = 14;
+        g.fillStyle = '#FFFDF8';
         g.beginPath();
-        g.roundRect(42, 102, 742, 224, 24);
+        g.roundRect(62, 78, 1076, 514, 44);
         g.fill();
-        g.strokeStyle = res.rank === 1 ? '#F59E0B' : '#38BDF8';
-        g.lineWidth = 4;
+        g.restore();
+
+        // Crisp playful card border
+        g.strokeStyle = isWin ? '#F59E0B' : '#FFFFFF';
+        g.lineWidth = isWin ? 7 : 6;
+        g.beginPath();
+        g.roundRect(62, 78, 1076, 514, 44);
         g.stroke();
 
-        // Top Label inside Digital Clock
-        g.fillStyle = '#FDE68A';
-        g.font = '800 22px sans-serif';
-        g.fillText(`OFFICIAL TIME（${res.rank === 1 ? '🏆 1着 優勝' : res.rank + '着 フィニッシュ'}・${res.marginLabel}）`, 72, 144);
-
-        // Massive Monospace Time Readout
-        g.fillStyle = '#FFFFFF';
-        g.font = '900 104px monospace, sans-serif';
-        g.fillText(res.timeStr, 70, 256);
-
-        // Sub-Metrics Row under Time (上がり3F & スタート)
-        g.fillStyle = '#6EE7B7';
-        g.font = '800 23px sans-serif';
-        g.fillText(`⚡ 上がり3F ${res.last3FStr}    ｜    ${res.startLabel}`, 72, 304);
-
-        // 3. Right Hero Partner Plush Horse Card
-        g.fillStyle = 'rgba(255, 253, 248, 0.96)';
+        // Soft inner pastel decorative corner tint
+        const cardTint = g.createRadialGradient(280, 315, 30, 280, 315, 250);
+        cardTint.addColorStop(0, isWin ? 'rgba(254, 243, 199, 0.85)' : 'rgba(232, 248, 255, 0.72)');
+        cardTint.addColorStop(1, 'rgba(255, 253, 248, 0)');
+        g.save();
         g.beginPath();
-        g.roundRect(810, 102, 348, 488, 24);
+        g.roundRect(66, 82, 1068, 506, 40);
+        g.clip();
+        g.fillStyle = cardTint;
+        g.fillRect(66, 82, 500, 506);
+        g.restore();
+
+        // 3. Top-Left Floating Game Logo Pill (Straddling top edge)
+        g.save();
+        g.shadowColor = 'rgba(30, 100, 45, 0.22)';
+        g.shadowBlur = 14;
+        g.shadowOffsetY = 5;
+        g.fillStyle = '#2E9E47';
+        g.beginPath();
+        g.roundRect(102, 46, 304, 60, 30);
         g.fill();
-        g.strokeStyle = res.horse.silk;
+        g.strokeStyle = '#FFFFFF';
         g.lineWidth = 5;
         g.stroke();
+        g.restore();
 
+        g.fillStyle = '#FFFFFF';
+        g.font = `900 28px ${F_JP}`;
+        g.textAlign = 'center';
+        g.fillText('🐎 ミニチュア競馬', 254, 86);
+
+        // Tiny distance pill right next to logo
+        g.fillStyle = '#FFF7DF';
+        g.beginPath();
+        g.roundRect(422, 54, 144, 44, 22);
+        g.fill();
+        g.strokeStyle = '#F3D27A';
+        g.lineWidth = 3;
+        g.stroke();
+        g.fillStyle = '#925B0E';
+        g.font = `800 20px ${F_JP}`;
+        g.fillText('芝 2,400m', 494, 83);
+        g.textAlign = 'left';
+
+        // 4. LEFT HERO: Big Adorable Horse Portrait + Name Ribbon
+        const hx = 282;
+        const hy = 316;
+        const hr = 146;
+
+        // Soft outer ring shadow
+        g.save();
+        g.shadowColor = 'rgba(60, 45, 30, 0.16)';
+        g.shadowBlur = 22;
+        g.shadowOffsetY = 10;
+        g.fillStyle = '#FFFFFF';
+        g.beginPath();
+        g.arc(hx, hy, hr + 14, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        // Portrait image clipped in circle
         const pImg = portraitImages[res.horse.id];
         g.save();
         g.beginPath();
-        g.arc(984, 248, 108, 0, Math.PI * 2);
+        g.arc(hx, hy, hr, 0, Math.PI * 2);
         g.clip();
-        if (pImg && pImg.complete) g.drawImage(pImg, 876, 140, 216, 216);
+        if (pImg && pImg.complete) g.drawImage(pImg, hx - hr, hy - hr, hr * 2, hr * 2);
         g.restore();
-        g.strokeStyle = res.horse.silk;
+
+        // Horse-color frame ring
+        g.strokeStyle = accent;
         g.lineWidth = 10;
         g.beginPath();
-        g.arc(984, 248, 108, 0, Math.PI * 2);
+        g.arc(hx, hy, hr + 4, 0, Math.PI * 2);
         g.stroke();
 
-        // Horse Name & Style Pill
-        g.fillStyle = res.horse.silk;
+        // Cute golden crown on top of portrait when 1st place!
+        if (isWin) {
+          g.save();
+          g.translate(hx - 104, hy - 126);
+          g.rotate(-0.28);
+          g.fillStyle = '#FBBF24';
+          g.strokeStyle = '#FFFFFF';
+          g.lineWidth = 5;
+          g.beginPath();
+          g.moveTo(-34, 20);
+          g.lineTo(-42, -18);
+          g.lineTo(-14, 0);
+          g.lineTo(0, -28);
+          g.lineTo(14, 0);
+          g.lineTo(42, -18);
+          g.lineTo(34, 20);
+          g.closePath();
+          g.fill();
+          g.stroke();
+          g.restore();
+        }
+
+        // Cute sparkle star near portrait
+        function drawSparkle(sx, sy, sz, col) {
+          g.save();
+          g.fillStyle = col;
+          g.translate(sx, sy);
+          g.beginPath();
+          for (let k = 0; k < 4; k++) {
+            const a = (k * Math.PI) / 2;
+            g.lineTo(Math.cos(a) * sz, Math.sin(a) * sz);
+            g.lineTo(Math.cos(a + Math.PI / 4) * sz * 0.34, Math.sin(a + Math.PI / 4) * sz * 0.34);
+          }
+          g.closePath();
+          g.fill();
+          g.restore();
+        }
+        drawSparkle(hx + 146, hy - 112, 18, '#FBBF24');
+        drawSparkle(hx - 148, hy + 96, 13, '#60A5FA');
+
+        // Adorable Horse Name Pill overlapping bottom of portrait
+        g.save();
+        g.shadowColor = 'rgba(40, 30, 20, 0.16)';
+        g.shadowBlur = 12;
+        g.shadowOffsetY = 4;
+        g.fillStyle = accent;
         g.beginPath();
-        g.roundRect(854, 378, 260, 48, 24);
+        g.roundRect(hx - 124, hy + 120, 248, 56, 28);
         g.fill();
+        g.strokeStyle = '#FFFFFF';
+        g.lineWidth = 5;
+        g.stroke();
+        g.restore();
+
         g.fillStyle = '#FFFFFF';
-        g.font = '900 24px sans-serif';
+        g.font = `900 28px ${F_JP}`;
         g.textAlign = 'center';
-        g.fillText(`${res.horse.name}（${res.horse.style}）`, 984, 410);
-
-        // Fun Title inside Partner Card
-        g.fillStyle = '#1E293B';
-        g.font = '800 20px sans-serif';
-        g.fillText(res.funTitle.slice(0, 18), 984, 468);
-
-        // Rank Badge inside Partner Card
-        g.fillStyle = res.rank === 1 ? '#FEF3C7' : '#F1F5F9';
-        g.beginPath();
-        g.roundRect(854, 496, 260, 64, 16);
-        g.fill();
-        g.fillStyle = res.rank === 1 ? '#B45309' : '#334155';
-        g.font = '900 32px sans-serif';
-        g.fillText(res.rank === 1 ? '🥇 1着 優勝' : `🏁 ${res.rank}着 確定`, 984, 539);
+        g.fillText(res.horse.name, hx, hy + 158);
         g.textAlign = 'left';
 
-        // 4. Bottom-Left Official 4-Horse Finish Time Comparison Board
-        g.fillStyle = 'rgba(15, 23, 42, 0.86)';
+        // 5. RIGHT SIDE: Big Cute Rank + Chunky Rounded Time + Mini 4-Horse Finish Strip
+        const rx = 492;
+
+        // Big Playful Rank Display (tight custom kerning: chunky numeral + 着!)
+        const rankCol = isWin ? '#F59E0B' : (res.rank === 2 ? '#FF7A59' : (res.rank === 3 ? '#38BDF8' : '#7C8CF8'));
+        const numStr = String(res.rank);
+        g.font = `700 102px ${F_NUM}`;
+        const numW = g.measureText(numStr).width;
+        g.fillStyle = 'rgba(59, 47, 47, 0.10)';
+        g.fillText(numStr, rx + 3, 225);
+        g.fillStyle = rankCol;
+        g.fillText(numStr, rx, 221);
+
+        g.font = `900 72px ${F_JP}`;
+        const chakuW = g.measureText('着!').width;
+        g.fillStyle = 'rgba(59, 47, 47, 0.10)';
+        g.fillText('着!', rx + numW + 5, 220);
+        g.fillStyle = rankCol;
+        g.fillText('着!', rx + numW + 2, 216);
+
+        // Single concise highlight pill beside rank (max 1 pill — clean!)
+        const badgeX = rx + numW + chakuW + 24;
+        const badgeText = isWin
+          ? (res.isNewBest ? '👑 優勝・自己ベスト!' : '👑 優勝!')
+          : (res.isNewBest ? '✨ 自己ベスト!' : (res.startLabel && res.startLabel.includes('神') ? '🌟 神スタート!' : `難易度：${res.diffLabel}`));
+        const badgeBg = isWin ? '#FEF3C7' : (res.isNewBest ? '#E0F2FE' : '#F3F0FF');
+        const badgeInk = isWin ? '#B45309' : (res.isNewBest ? '#0369A1' : '#5B46C6');
+        g.font = `800 24px ${F_JP}`;
+        const bw = Math.min(340, g.measureText(badgeText).width + 44);
+        g.fillStyle = badgeBg;
         g.beginPath();
-        g.roundRect(42, 346, 742, 244, 22);
+        g.roundRect(badgeX, 158, bw, 52, 26);
         g.fill();
-        g.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-        g.lineWidth = 2;
+        g.fillStyle = badgeInk;
+        g.textAlign = 'center';
+        g.fillText(badgeText, badgeX + bw / 2, 193);
+        g.textAlign = 'left';
+
+        // Chunky Rounded Time Pill
+        g.fillStyle = isWin ? '#FFF8E6' : '#F4F9FF';
+        g.beginPath();
+        g.roundRect(rx, 250, 594, 134, 32);
+        g.fill();
+        g.strokeStyle = isWin ? '#FCD34D' : '#D5E7FB';
+        g.lineWidth = 4;
         g.stroke();
 
+        g.fillStyle = '#8B7D72';
+        g.font = `700 22px ${F_NUM}`;
+        g.fillText('TIME', rx + 32, 292);
+
+        g.fillStyle = '#3B2F2F';
+        g.font = `700 90px ${F_NUM}`;
+        g.textAlign = 'center';
+        g.fillText(res.timeStr, rx + 326, 356);
+        g.textAlign = 'left';
+
+        // Cute Visual 4-Horse Finish Strip (Mini Avatars 1 → 4, zero spreadsheet clutter!)
+        g.fillStyle = '#EDF9EA';
+        g.beginPath();
+        g.roundRect(rx, 408, 594, 146, 30);
+        g.fill();
+        g.strokeStyle = '#C2E8B9';
+        g.lineWidth = 3;
+        g.stroke();
+
+        const medalCols = ['#F59E0B', '#94A3B8', '#CD7F32', '#64B584'];
         res.sorted.forEach((row, idx) => {
-          const ry = 364 + idx * 54;
-          g.fillStyle = row.isPlayer ? 'rgba(245, 158, 11, 0.20)' : 'rgba(255, 255, 255, 0.05)';
-          g.beginPath();
-          g.roundRect(62, ry, 702, 44, 11);
-          g.fill();
+          const cx = rx + 82 + idx * 143;
+          const cy = 468;
+          const mr = 34;
+
+          // Highlight halo for player's horse
           if (row.isPlayer) {
+            g.fillStyle = 'rgba(251, 191, 36, 0.28)';
+            g.beginPath();
+            g.roundRect(cx - 58, 420, 116, 122, 22);
+            g.fill();
             g.strokeStyle = '#F59E0B';
-            g.lineWidth = 2.5;
+            g.lineWidth = 3;
             g.stroke();
           }
 
-          g.fillStyle = row.rank === 1 ? '#F59E0B' : '#475569';
+          // Find matching horse portrait
+          const hObj = HORSES.find((h) => h.name === row.name);
+          const mImg = hObj ? portraitImages[hObj.id] : null;
+          g.save();
           g.beginPath();
-          g.arc(88, ry + 22, 14, 0, Math.PI * 2);
+          g.arc(cx, cy, mr, 0, Math.PI * 2);
+          g.clip();
+          if (mImg && mImg.complete) {
+            g.drawImage(mImg, cx - mr, cy - mr, mr * 2, mr * 2);
+          } else {
+            g.fillStyle = '#E2E8F0';
+            g.fillRect(cx - mr, cy - mr, mr * 2, mr * 2);
+          }
+          g.restore();
+
+          g.strokeStyle = row.isPlayer ? '#F59E0B' : '#FFFFFF';
+          g.lineWidth = 4;
+          g.beginPath();
+          g.arc(cx, cy, mr, 0, Math.PI * 2);
+          g.stroke();
+
+          // Tiny rank circle badge (top-left of mini avatar)
+          g.fillStyle = medalCols[idx] || '#64748B';
+          g.beginPath();
+          g.arc(cx - 26, cy - 24, 14, 0, Math.PI * 2);
           g.fill();
+          g.strokeStyle = '#FFFFFF';
+          g.lineWidth = 2.5;
+          g.stroke();
           g.fillStyle = '#FFFFFF';
-          g.font = '900 18px sans-serif';
+          g.font = `700 17px ${F_NUM}`;
           g.textAlign = 'center';
-          g.fillText(String(row.rank), 88, ry + 28);
-          g.textAlign = 'left';
+          g.fillText(String(row.rank), cx - 26, cy - 18);
 
-          g.fillStyle = '#F8FAFC';
-          g.font = row.isPlayer ? '900 22px sans-serif' : '700 20px sans-serif';
-          g.fillText(`${row.name}${row.isPlayer ? ' ★あなた' : ''}`, 116, ry + 29);
-
-          g.textAlign = 'right';
-          g.fillStyle = row.isPlayer ? '#FDE68A' : '#CBD5E1';
-          g.font = '800 22px monospace, sans-serif';
-          g.fillText(row.gap, 744, ry + 29);
+          // Short horse name under mini avatar
+          g.fillStyle = row.isPlayer ? '#92400E' : '#3E5242';
+          g.font = `${row.isPlayer ? '900' : '800'} 17px ${F_JP}`;
+          g.fillText(row.isPlayer ? `★${row.name}` : row.name, cx, 530);
           g.textAlign = 'left';
         });
 
-        // 5. Viral Time-Attack Challenge Footer
-        g.fillStyle = '#FDE68A';
-        g.font = '900 24px sans-serif';
-        g.fillText(`⏱ このタイム（${res.timeStr}）を超えられるか？ 挑戦者求む！`, 44, 642);
-        g.textAlign = 'right';
-        g.fillStyle = '#6EE7B7';
-        g.font = '900 26px sans-serif';
-        g.fillText('#ミニチュア競馬', 1156, 642);
+        // 6. Inviting Bottom Turf Banner
+        g.save();
+        g.shadowColor = 'rgba(20, 80, 28, 0.35)';
+        g.shadowBlur = 8;
+        g.shadowOffsetY = 2;
+        g.fillStyle = '#FFFFFF';
+        g.font = `900 25px ${F_JP}`;
+        g.fillText('スマホでそのまま遊べる 3Dミニチュア競馬', 86, 645);
+        g.restore();
+
+        // Cute cream hashtag pill bottom-right
+        g.fillStyle = 'rgba(255, 253, 248, 0.94)';
+        g.beginPath();
+        g.roundRect(916, 610, 222, 46, 23);
+        g.fill();
+        g.fillStyle = '#2E8B43';
+        g.font = `900 23px ${F_JP}`;
+        g.textAlign = 'center';
+        g.fillText('#ミニチュア競馬', 1027, 641);
         g.textAlign = 'left';
 
         return c;
@@ -4784,16 +5017,23 @@
         const pageUrl = (window.location && /^https?:/.test(window.location.href))
           ? window.location.href.split('#')[0]
           : 'https://yohaku-lab-games.github.io/miniature-keiba/';
-        const hook = res.rank === 1
-          ? `🔥 2着に【${res.marginLabel}】で優勝！`
-          : `💦 1着と【${res.marginLabel}】の接戦！`;
-        const text = `⏱【${res.timeStr}】GI ミニチュア競馬（芝2,400m・${res.diffLabel}）
-相棒「${res.horse.name}（${res.horse.style}）」で${res.rank}着！（上がり3F ${res.last3FStr}／${res.startLabel}）
-${hook}
 
-このタイム（${res.timeStr}）を超えられる人いる？👇
-${pageUrl}
-#ミニチュア競馬`;
+        // Wait briefly for cute rounded web fonts so canvas renders them cleanly
+        if (document.fonts && document.fonts.ready) {
+          try {
+            await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 450))]);
+          } catch (_) {}
+        }
+
+        const gapNum = parseFloat(String(res.marginLabel || '').replace(/[^0-9.]/g, ''));
+        let text = '';
+        if (res.rank === 1) {
+          text = `👑 ${res.horse.name}で1着になった！（${res.timeStr}）\n芝2,400mのミニチュア競馬、つい何度も走らせちゃう🐎✨\n\n${pageUrl}\n#ミニチュア競馬`;
+        } else if (!Number.isNaN(gapNum) && gapNum > 0 && gapNum <= 0.45) {
+          text = `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr}）\n1着まであと${res.marginLabel}で惜しかった…！\n\n${pageUrl}\n#ミニチュア競馬`;
+        } else {
+          text = `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr}）\nスマホでそのまま遊べるミニチュア競馬、次は1着ねらう！✨\n\n${pageUrl}\n#ミニチュア競馬`;
+        }
 
         const canvas = buildShareCardCanvas();
         const fileName = `miniature_keiba_${res.timeStr.replace(/[:.]/g, '-')}.png`;
@@ -4802,7 +5042,6 @@ ${pageUrl}
           blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
         } catch (_) {}
 
-        // Copy post text as backup so users can also paste if an app drops text
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(() => {});
         }
@@ -4980,7 +5219,7 @@ ${pageUrl}
           if (pHorse) {
             pHorse.boostVel = -0.9;
             sfx.playTired();
-            showBanner('🐢 出遅れ…', 'ゲートで反応が遅れた！ここから追い上げよう', '#DC2626');
+            showBanner('🐢 出遅れ…', '<span class="ib">反応が少し遅れた！</span> <span class="ib">ここから追い上げよう</span>', '#DC2626');
             setTimeout(() => { if (state.phase === 'racing') hideBanner(); }, 1000);
             setTicker(`あっと${pHorse.name}、スタートで出遅れた！巻き返せるか！？`);
           }
