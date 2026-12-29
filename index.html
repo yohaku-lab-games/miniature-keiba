@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ミニチュア競馬 — 芝 2,400m</title>
+  <title>ミニチュア競馬</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap" rel="stylesheet">
@@ -1975,17 +1975,17 @@
       .ticker-pill { padding: 5px 10px; font-size: 11.5px; line-height: 1.4; }
     }
   </style>
-  <meta name="description" content="ミニ馬4頭で挑む3D芝2,400m GIレース。スタートを決めて脚を溜め、最後の直線で差し切れ！">
+  <meta name="description" content="ミニ馬4頭で挑む芝2,400mレース。スタートを決めて脚を溜め、最後の直線で差し切れ！">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ミニチュア競馬 — 芝 2,400m GI">
-  <meta property="og:description" content="ミニ馬4頭で挑む3D芝2,400m GIレース。スマホでもPCでもそのまま遊べる！">
+  <meta property="og:title" content="ミニチュア競馬">
+  <meta property="og:description" content="スマホでそのまま遊べる「ミニチュア競馬」。ミニ馬4頭で芝2,400mを駆け抜けよう！">
   <meta property="og:url" content="https://yohaku-lab-games.github.io/miniature-keiba/">
   <meta property="og:image" content="https://yohaku-lab-games.github.io/miniature-keiba/ogp.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ミニチュア競馬 — 芝 2,400m GI">
-  <meta name="twitter:description" content="ミニ馬4頭で挑む3D芝2,400m GIレース。スマホでもPCでもそのまま遊べる！">
+  <meta name="twitter:title" content="ミニチュア競馬">
+  <meta name="twitter:description" content="スマホでそのまま遊べる「ミニチュア競馬」。ミニ馬4頭で芝2,400mを駆け抜けよう！">
   <meta name="twitter:image" content="https://yohaku-lab-games.github.io/miniature-keiba/ogp.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#3c7a38">
@@ -2000,7 +2000,7 @@
     <header class="hud-top">
       <div class="hud-top-main">
         <div class="jra-bar" style="flex:1;max-width:440px;">
-          <span class="g1-tag">GI ミニチュア競馬</span>
+          <span class="g1-tag">ミニチュア競馬</span>
           <span class="dist-badge tabular" id="dist-badge">芝 2,400m</span>
           <div class="progress-track">
             <div class="progress-fill" id="progress-fill"></div>
@@ -2071,7 +2071,7 @@
     <div class="modal-backdrop" id="title-modal">
       <div class="card">
         <div class="card-header">
-          <span class="eyebrow">GI 芝 2,400m・ミニチュアレース</span>
+          <span class="eyebrow">芝 2,400m</span>
           <h1 class="title-main">ミニチュア競馬</h1>
         </div>
 
@@ -3104,7 +3104,7 @@
         visionFrame.castShadow = true;
         standGroup.add(visionFrame);
 
-        const screenTex = createSignTexture('GI ミニチュア競馬', '芝 2,400m ・ ミニチュアレース', '#0F5132', '#FFFFFF');
+        const screenTex = createSignTexture('ミニチュア競馬', '芝 2,400m', '#0F5132', '#FFFFFF');
         const screen = new THREE.Mesh(
           new THREE.PlaneGeometry(14.2, 7.0),
           new THREE.MeshBasicMaterial({ map: screenTex })
@@ -3275,7 +3275,7 @@
         archBotGold.position.set(x, yC + 5.30, zC);
         scene.add(archBotGold);
 
-        const archTex = createSignTexture('GI FINISH  ・  芝 2,400m', 'ミニチュア競馬  決勝板', '#0F5132', '#FEF08A');
+        const archTex = createSignTexture('FINISH  ・  芝 2,400m', 'ミニチュア競馬', '#0F5132', '#FEF08A');
         const archFace = new THREE.Mesh(
           new THREE.PlaneGeometry(12.2, 1.08),
           new THREE.MeshBasicMaterial({ map: archTex })
@@ -4588,7 +4588,7 @@
       function pickFunTitle(rank, margin, cleanCount, didPhoto) {
         if (rank === 1 && didPhoto) return '📸 ハナ差を制した写真判定マスター';
         if (rank === 1 && cleanCount >= 10) return '👑 ペース完璧のミニチュア名騎手';
-        if (rank === 1) return '🏆 芝2,400m ミニチュア競馬覇者';
+        if (rank === 1) return '🏆 ミニチュア競馬 覇者';
         if (rank === 2 && margin < 0.25) return '🔥 あと数センチ！大接戦ファイター';
         return '🐎 マイペースの癒やし系ランナー';
       }
@@ -5036,13 +5036,31 @@
         g.stroke();
 
         g.fillStyle = '#8B7D72';
-        g.font = `700 22px ${F_NUM}`;
-        g.fillText('TIME', rx + 32, 292);
+        g.font = `700 20px ${F_NUM}`;
+        g.fillText('TIME', rx + 30, 286);
 
         g.fillStyle = '#3B2F2F';
-        g.font = `700 90px ${F_NUM}`;
+        g.font = `700 78px ${F_NUM}`;
+        g.fillText(res.timeStr, rx + 28, 360);
+
+        // Soft divider + clean 上がり3F stat block on right side of TIME card
+        const divX = rx + 368;
+        g.strokeStyle = isWin ? 'rgba(217, 119, 6, 0.24)' : 'rgba(100, 145, 200, 0.24)';
+        g.lineWidth = 2.5;
+        g.beginPath();
+        g.moveTo(divX, 274);
+        g.lineTo(divX, 362);
+        g.stroke();
+
+        const f3CenterX = rx + 480;
         g.textAlign = 'center';
-        g.fillText(res.timeStr, rx + 326, 356);
+        g.fillStyle = isWin ? '#D97706' : '#0284C7';
+        g.font = `800 21px ${F_JP}`;
+        g.fillText('⚡ 上がり3F', f3CenterX, 296);
+
+        g.fillStyle = '#3B2F2F';
+        g.font = `800 40px ${F_NUM}`;
+        g.fillText(res.last3FStr || '34.5秒', f3CenterX, 352);
         g.textAlign = 'left';
 
         // Cute Visual 4-Horse Finish Strip (Mini Avatars 1 → 4, zero spreadsheet clutter!)
@@ -5119,7 +5137,7 @@
         g.shadowOffsetY = 2;
         g.fillStyle = '#FFFFFF';
         g.font = `900 25px ${F_JP}`;
-        g.fillText('スマホでそのまま遊べる 3Dミニチュア競馬', 86, 645);
+        g.fillText('スマホでそのまま遊べる「ミニチュア競馬」', 86, 645);
         g.restore();
 
         // Cute cream hashtag pill bottom-right
