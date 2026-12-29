@@ -4652,14 +4652,20 @@
           funTitle,
           marginLabel,
           diffLabel: state.difficulty === 'hard' ? 'むずかしい' : (state.difficulty === 'normal' ? 'ふつう' : 'かんたん'),
-          sorted: sorted.map((h, i) => ({
-            id: h.id,
-            rank: i + 1,
-            name: h.name,
-            silk: h.silk,
-            isPlayer: h.isPlayer,
-            gap: i === 0 ? formatOfficialTime(h.finishTime) : `+${(h.finishTime - winnerTime).toFixed(2)}秒`
-          }))
+          sorted: sorted.map((h, i) => {
+            const f3Obj = horse3Fs.find((o) => o.id === h.id);
+            const f3Val = f3Obj ? f3Obj.sec : 34.5;
+            return {
+              id: h.id,
+              rank: i + 1,
+              name: h.name,
+              silk: h.silk,
+              isPlayer: h.isPlayer,
+              last3F: f3Val.toFixed(1),
+              isFastest3F: Math.abs(f3Val - fastest3FSec) < 0.05,
+              gap: i === 0 ? formatOfficialTime(h.finishTime) : `+${(h.finishTime - winnerTime).toFixed(2)}秒`
+            };
+          })
         };
 
         // Pre-generate share PNG card in background so iPhone tap opens Share Sheet synchronously!
@@ -5063,10 +5069,10 @@
         g.fillText(res.last3FStr || '34.5秒', f3CenterX, 352);
         g.textAlign = 'left';
 
-        // Cute Visual 4-Horse Finish Strip (Mini Avatars 1 → 4, zero spreadsheet clutter!)
+        // Cute Visual 4-Horse Finish Strip (Mini Avatars 1 → 4 + 上がり3F for all 4 horses!)
         g.fillStyle = '#EDF9EA';
         g.beginPath();
-        g.roundRect(rx, 408, 594, 146, 30);
+        g.roundRect(rx, 402, 594, 162, 30);
         g.fill();
         g.strokeStyle = '#C2E8B9';
         g.lineWidth = 3;
@@ -5075,14 +5081,14 @@
         const medalCols = ['#F59E0B', '#94A3B8', '#CD7F32', '#64B584'];
         res.sorted.forEach((row, idx) => {
           const cx = rx + 82 + idx * 143;
-          const cy = 468;
-          const mr = 34;
+          const cy = 456;
+          const mr = 31;
 
           // Highlight halo for player's horse
           if (row.isPlayer) {
             g.fillStyle = 'rgba(251, 191, 36, 0.28)';
             g.beginPath();
-            g.roundRect(cx - 58, 420, 116, 122, 22);
+            g.roundRect(cx - 60, 412, 120, 142, 22);
             g.fill();
             g.strokeStyle = '#F59E0B';
             g.lineWidth = 3;
@@ -5113,20 +5119,35 @@
           // Tiny rank circle badge (top-left of mini avatar)
           g.fillStyle = medalCols[idx] || '#64748B';
           g.beginPath();
-          g.arc(cx - 26, cy - 24, 14, 0, Math.PI * 2);
+          g.arc(cx - 24, cy - 22, 13, 0, Math.PI * 2);
           g.fill();
           g.strokeStyle = '#FFFFFF';
           g.lineWidth = 2.5;
           g.stroke();
           g.fillStyle = '#FFFFFF';
-          g.font = `700 17px ${F_NUM}`;
+          g.font = `700 16px ${F_NUM}`;
           g.textAlign = 'center';
-          g.fillText(String(row.rank), cx - 26, cy - 18);
+          g.fillText(String(row.rank), cx - 24, cy - 16);
 
           // Short horse name under mini avatar
           g.fillStyle = row.isPlayer ? '#92400E' : '#3E5242';
-          g.font = `${row.isPlayer ? '900' : '800'} 17px ${F_JP}`;
-          g.fillText(row.isPlayer ? `★${row.name}` : row.name, cx, 530);
+          g.font = `${row.isPlayer ? '900' : '800'} 16px ${F_JP}`;
+          g.fillText(row.isPlayer ? `★${row.name}` : row.name, cx, 511);
+
+          // 上がり3F pill under each horse name
+          const f3Label = row.isFastest3F ? `⚡3F ${row.last3F || '34.0'}` : `3F ${row.last3F || '34.5'}`;
+          g.fillStyle = row.isFastest3F ? '#FEF3C7' : 'rgba(255, 255, 255, 0.84)';
+          g.beginPath();
+          g.roundRect(cx - 48, 520, 96, 24, 12);
+          g.fill();
+          if (row.isFastest3F) {
+            g.strokeStyle = '#F59E0B';
+            g.lineWidth = 1.5;
+            g.stroke();
+          }
+          g.fillStyle = row.isFastest3F ? '#B45309' : '#4B6350';
+          g.font = `800 14px ${F_NUM}`;
+          g.fillText(f3Label, cx, 537);
           g.textAlign = 'left';
         });
 
@@ -5160,12 +5181,12 @@
           : 'https://yohaku-lab-games.github.io/miniature-keiba/';
         const gapNum = parseFloat(String(res.marginLabel || '').replace(/[^0-9.]/g, ''));
         if (res.rank === 1) {
-          return `👑 ${res.horse.name}で1着になった！（${res.timeStr}）\n芝2,400mのミニチュア競馬、つい何度も走らせちゃう🐎✨\n\n${pageUrl}\n#ミニチュア競馬`;
+          return `👑 ${res.horse.name}で1着！【${res.timeStr} / 上がり3F ${res.last3FStr}】\nかわいい顔してガチ勝負。このタイム、超えてみて！🐎✨\n\n${pageUrl}\n#ミニチュア競馬`;
         }
         if (!Number.isNaN(gapNum) && gapNum > 0 && gapNum <= 0.45) {
-          return `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr}）\n1着まであと${res.marginLabel}で惜しかった…！\n\n${pageUrl}\n#ミニチュア競馬`;
+          return `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr} / 上がり3F ${res.last3FStr}）\n1着まであと${res.marginLabel}！かわいい顔してガチ勝負。このタイム、超えてみて！🐎✨\n\n${pageUrl}\n#ミニチュア競馬`;
         }
-        return `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr}）\nスマホでそのまま遊べるミニチュア競馬、次は1着ねらう！✨\n\n${pageUrl}\n#ミニチュア競馬`;
+        return `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr} / 上がり3F ${res.last3FStr}）\nかわいい顔してガチ勝負。まずはこのタイム、超えてみて！🐎✨\n\n${pageUrl}\n#ミニチュア競馬`;
       }
 
       function prepareShareAsset() {
