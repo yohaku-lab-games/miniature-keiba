@@ -4,17 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ミニチュア競馬 — 芝 2,400m</title>
-  <meta name="description" content="4頭のミニ馬で芝2,400mを駆ける3D競馬ブラウザゲーム。ハイ視点・中継ワイド・ジョッキーカメラ対応、約20〜25秒の爽快GIレース！" />
-  <meta name="theme-color" content="#0F5132" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="ミニチュア競馬 — 芝 2,400m" />
-  <meta property="og:description" content="ミルクティー・マロン・チョコ・ユキの4頭立て3Dミニチュア競馬。リズム発走と風よけからの末脚で自己ベストを目指そう！" />
-  <meta property="og:image" content="https://yohaku-lab-games.github.io/miniature-keiba/ogp.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ミニチュア競馬 — 芝 2,400m" />
-  <meta name="twitter:description" content="4頭立て芝2,400mの3Dミニチュア競馬！約20〜25秒で遊べる無料ブラウザゲーム。" />
-  <meta name="twitter:image" content="https://yohaku-lab-games.github.io/miniature-keiba/ogp.png" />
-  <link rel="manifest" href="./manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     /* =========================================================
@@ -123,21 +112,28 @@
       top: 0;
       left: 0;
       right: 0;
-      padding: max(var(--space-3), env(safe-area-inset-top)) max(var(--space-4), env(safe-area-inset-right)) var(--space-2) max(var(--space-4), env(safe-area-inset-left));
+      padding: max(var(--space-3), env(safe-area-inset-top)) max(var(--space-3), env(safe-area-inset-right)) var(--space-2) max(var(--space-3), env(safe-area-inset-left));
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-2);
+      flex-direction: column;
+      gap: 6px;
       pointer-events: none;
       z-index: 10;
+    }
+
+    .hud-top-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      width: 100%;
     }
 
     .broadcast-left {
       display: flex;
       flex-direction: column;
-      gap: var(--space-2);
-      flex: 1;
-      max-width: 480px;
+      gap: 6px;
+      width: 100%;
+      max-width: 600px;
     }
 
     .jra-bar {
@@ -1213,19 +1209,21 @@
 
     .share-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: var(--space-2);
     }
 
     .share-x-btn {
-      min-height: 44px;
+      min-height: 46px;
       border: none;
       border-radius: var(--radius-md);
-      background: #0F172A;
+      background: linear-gradient(135deg, #0F172A, #1E293B);
       color: #FFFFFF;
       font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
       cursor: pointer;
     }
 
@@ -1243,10 +1241,13 @@
 
     .share-toast {
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
+      line-height: 1.45;
       color: #166534;
-      min-height: 18px;
+      min-height: 16px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .standings-list {
@@ -1259,17 +1260,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px var(--space-3);
+      gap: 6px;
+      padding: 6px 10px;
       border-radius: var(--radius-sm);
       background: var(--surface-warm);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
     }
 
     .standing-left {
       display: flex;
       align-items: center;
-      gap: var(--space-2);
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .standing-name {
+      white-space: nowrap;
     }
 
     .standing-pic {
@@ -1541,7 +1549,7 @@
     #ticker-text {
       white-space: normal;
       word-break: keep-all;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       color: #F8FAFC;
     }
 
@@ -1862,6 +1870,20 @@
       .ticker-pill { padding: 5px 10px; font-size: 11.5px; line-height: 1.4; }
     }
   </style>
+  <meta name="description" content="ミニ馬4頭で挑む3D芝2,400m GIレース。スタートを決めて脚を溜め、最後の直線で差し切れ！">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ミニチュア競馬 — 芝 2,400m GI">
+  <meta property="og:description" content="ミニ馬4頭で挑む3D芝2,400m GIレース。スマホでもPCでもそのまま遊べる！">
+  <meta property="og:url" content="https://yohaku-lab-games.github.io/miniature-keiba/">
+  <meta property="og:image" content="https://yohaku-lab-games.github.io/miniature-keiba/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ミニチュア競馬 — 芝 2,400m GI">
+  <meta name="twitter:description" content="ミニ馬4頭で挑む3D芝2,400m GIレース。スマホでもPCでもそのまま遊べる！">
+  <meta name="twitter:image" content="https://yohaku-lab-games.github.io/miniature-keiba/ogp.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3c7a38">
 </head>
 <body>
   <div id="app">
@@ -1871,8 +1893,8 @@
 
     <!-- TOP JRA-STYLE MINIATURE BROADCAST HUD -->
     <header class="hud-top">
-      <div class="broadcast-left">
-        <div class="jra-bar">
+      <div class="hud-top-main">
+        <div class="jra-bar" style="flex:1;max-width:440px;">
           <span class="g1-tag">GI ミニチュア競馬</span>
           <span class="dist-badge tabular" id="dist-badge">芝 2,400m</span>
           <div class="progress-track">
@@ -1883,6 +1905,15 @@
           </div>
           <span aria-hidden="true">🏁</span>
         </div>
+        <div class="hud-right">
+          <div class="timer-pill tabular" id="timer-display">0:00.0</div>
+          <button class="icon-pill-btn" id="cam-btn" type="button" aria-label="カメラ視点切替">
+            <span>🎥</span><span class="cam-label-text" id="cam-label">ハイ視点</span>
+          </button>
+          <button class="icon-pill-btn" id="mute-btn" type="button" aria-label="音声オンオフ">🔊</button>
+        </div>
+      </div>
+      <div class="broadcast-left">
         <div class="dist-hero-row">
           <div class="dist-hero tabular" id="dist-hero">残り 2,400m</div>
           <div class="pace-pill" id="pace-pill">芝 良馬場</div>
@@ -1891,14 +1922,6 @@
           <span class="live-badge"><span class="live-dot"></span>実況</span>
           <span id="ticker-text">ミニ馬4頭、芝2,400mの発走ゲートへ！</span>
         </div>
-      </div>
-
-      <div class="hud-right">
-        <div class="timer-pill tabular" id="timer-display">0:00.0</div>
-        <button class="icon-pill-btn" id="cam-btn" type="button" aria-label="カメラ視点切替">
-          <span>🎥</span><span class="cam-label-text" id="cam-label">ハイ視点</span>
-        </button>
-        <button class="icon-pill-btn" id="mute-btn" type="button" aria-label="音声オンオフ">🔊</button>
       </div>
     </header>
 
@@ -2005,8 +2028,7 @@
         <div class="standings-list" id="standings-list"></div>
 
         <div class="share-row">
-          <button class="share-img-btn" id="save-card-btn" type="button">📸 記念カードを保存</button>
-          <button class="share-x-btn" id="share-x-btn" type="button">𝕏 結果をコピー＆共有</button>
+          <button class="share-x-btn" id="share-x-btn" type="button">𝕏 画像つきで結果をシェア</button>
         </div>
         <div class="share-toast" id="share-toast"></div>
 
@@ -2046,7 +2068,7 @@
           style: 'バランス',
           weightG: 124,
           radar: [4, 4, 3.5, 4, 4],
-          note: '<span class="ib">ふわふわ毛並みの優等生。</span><span class="ib">バランス良く</span><span class="ib">走りやすい！</span>',
+          note: '<span class="ib">ふわふわ毛並みの</span><span class="ib">優等生。</span><span class="ib">バランス良く</span><span class="ib">走りやすい！</span>',
           baseSpeedMod: 1.004,
           staminaEfficiency: 1.15,
           spurtMod: 1.12,
@@ -2121,7 +2143,7 @@
           style: '末脚・追込',
           weightG: 118,
           radar: [3.8, 3.8, 2.5, 5, 4],
-          note: '<span class="ib">軽やかな白毛の追込タイプ。</span><span class="ib">最後の直線で</span><span class="ib">一気に伸びる！</span>',
+          note: '<span class="ib">軽やかな白毛の</span><span class="ib">追込タイプ。</span><span class="ib">最後の直線で</span><span class="ib">一気に伸びる！</span>',
           baseSpeedMod: 1.008,
           staminaEfficiency: 1.14,
           spurtMod: 1.21,
@@ -3538,7 +3560,6 @@
         resultTitleBadge: document.getElementById('result-title-badge'),
         resultTimeSub: document.getElementById('result-time-sub'),
         standingsList: document.getElementById('standings-list'),
-        saveCardBtn: document.getElementById('save-card-btn'),
         shareXBtn: document.getElementById('share-x-btn'),
         shareToast: document.getElementById('share-toast'),
         changeBtn: document.getElementById('change-btn'),
@@ -4572,7 +4593,7 @@
             <span class="standing-left">
               <span style="width:20px;text-align:center;">${i + 1}</span>
               <span class="standing-pic"><img src="${h.portrait}" alt="${h.name}" /></span>
-              <span>${h.name}${h.isPlayer ? ' ★' : ''}</span>
+              <span class="standing-name">${h.name}${h.isPlayer ? '★' : ''}</span>
             </span>
             <span class="standing-right">
               <span class="standing-3f tabular${isFastest3F ? ' fastest' : ''}">${isFastest3F ? '⚡上3F ' : '上3F '}${f3Val.toFixed(1)}</span>
@@ -4586,7 +4607,7 @@
         ui.resultModal.classList.remove('hidden');
       }
 
-      function downloadShareCard() {
+      function buildShareCardCanvas() {
         const res = state.lastResultSummary;
         if (!res) return;
         const c = document.createElement('canvas');
@@ -4754,18 +4775,15 @@
         g.fillText('#ミニチュア競馬', 1156, 642);
         g.textAlign = 'left';
 
-        const a = document.createElement('a');
-        a.href = c.toDataURL('image/png');
-        a.download = `miniature_keiba_${res.timeStr.replace(/[:.]/g, '-')}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        ui.shareToast.textContent = '📸 タイム競争用カード（PNG）を保存しました！';
+        return c;
       }
 
-      function shareToX() {
+      async function shareToX() {
         const res = state.lastResultSummary;
         if (!res) return;
+        const pageUrl = (window.location && /^https?:/.test(window.location.href))
+          ? window.location.href.split('#')[0]
+          : 'https://yohaku-lab-games.github.io/miniature-keiba/';
         const hook = res.rank === 1
           ? `🔥 2着に【${res.marginLabel}】で優勝！`
           : `💦 1着と【${res.marginLabel}】の接戦！`;
@@ -4774,14 +4792,54 @@
 ${hook}
 
 このタイム（${res.timeStr}）を超えられる人いる？👇
+${pageUrl}
 #ミニチュア競馬`;
+
+        const canvas = buildShareCardCanvas();
+        const fileName = `miniature_keiba_${res.timeStr.replace(/[:.]/g, '-')}.png`;
+        let blob = null;
+        try {
+          blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+        } catch (_) {}
+
+        // Copy post text as backup so users can also paste if an app drops text
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => {
-            ui.shareToast.textContent = '✅ タイム挑戦用ポスト文をコピーしました！画像と一緒にXへ貼れます';
-          }).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
+          navigator.clipboard.writeText(text).catch(() => {});
         }
+
+        // 1) Mobile / iPhone Safari: native Share Sheet with generated PNG + text directly to X!
+        if (blob && typeof File !== 'undefined' && navigator.share) {
+          try {
+            const file = new File([blob], fileName, { type: 'image/png' });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: 'ミニチュア競馬',
+                text
+              });
+              ui.shareToast.innerHTML = '<span class="ib">✅ 記念カードとポスト文を</span><span class="ib">共有しました！</span>';
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        // 2) Fallback (Desktop PC / non-file-share browsers): download PNG + open X compose directly!
+        try {
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } catch (_) {}
+        fallbackCopy(text);
+        const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+        try {
+          window.open(intentUrl, '_blank', 'noopener');
+        } catch (_) {}
+        ui.shareToast.innerHTML = '<span class="ib">📸 画像を保存して</span><span class="ib">X投稿画面を開きました！</span><span class="ib">画像を添付してポストできます</span>';
       }
 
       function fallbackCopy(text) {
@@ -5255,7 +5313,6 @@ ${hook}
         state.phase = 'title';
         createRaceHorses();
       });
-      ui.saveCardBtn.addEventListener('click', downloadShareCard);
       ui.shareXBtn.addEventListener('click', shareToX);
 
       ui.camBtn.addEventListener('click', () => {
