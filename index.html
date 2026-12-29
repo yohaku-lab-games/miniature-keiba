@@ -1306,13 +1306,104 @@
       display: block;
     }
 
+    .result-hero-box {
+      width: 100%;
+      background: linear-gradient(160deg, #FFFDF5 0%, #F4FAF2 100%);
+      border: 2px solid #D9EAD3;
+      border-radius: 20px;
+      padding: 12px 14px 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(15, 81, 50, 0.07);
+    }
+
+    .result-hero-box.is-win {
+      background: linear-gradient(160deg, #FFFBEF 0%, #FEF3C7 100%);
+      border-color: #F59E0B;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.16);
+    }
+
+    .result-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .result-hero-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #D97706;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+
+    .result-hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .result-rank-big {
+      font-size: clamp(36px, 10.5vw, 46px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-shadow: 0 2px 0 rgba(15, 23, 42, 0.08);
+    }
+
+    .result-time-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .result-time-label {
+      font-family: "Fredoka", var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #64748B;
+    }
+
+    .result-time-big {
+      font-family: "Fredoka", var(--font-sans);
+      font-size: clamp(30px, 8.8vw, 38px);
+      font-weight: 700;
+      line-height: 1;
+      color: #1E293B;
+      letter-spacing: 0.01em;
+    }
+
+    .result-tip-pill {
+      margin: 2px 0 0;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: #F4EFE6;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      font-weight: 800;
+      line-height: 1.45;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
     .title-badge-pill {
       display: inline-block;
       background: #EDE9FE;
       color: #5B21B6;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 900;
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: var(--radius-pill);
     }
 
@@ -2030,13 +2121,22 @@
     <!-- RESULT & SHARE CARD MODAL -->
     <div class="modal-backdrop hidden" id="result-modal">
       <div class="card">
-        <div class="card-header">
+        <div class="card-header" style="gap:7px;">
           <span class="eyebrow" id="result-eyebrow">🏁 芝2,400m 確定</span>
-          <div style="font-size:32px;font-weight:900;line-height:1.1;" id="result-rank">🏆 1着 優勝！</div>
+          <div class="result-hero-box" id="result-hero-box">
+            <div class="result-hero-top">
+              <div class="result-hero-avatar" id="result-hero-avatar"><img id="result-hero-img" src="data:image/jpeg;base64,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" alt="" /></div>
+              <div class="result-rank-big" id="result-rank">🏆 1着！</div>
+            </div>
+            <div class="result-time-row">
+              <span class="result-time-label">TIME</span>
+              <span class="result-time-big tabular" id="result-time-hero">0:24.80</span>
+            </div>
+            <div id="result-pb-delta"></div>
+          </div>
           <span class="title-badge-pill" id="result-title-badge">📸 ハナ差を制した写真判定マスター</span>
-          <div id="result-pb-delta"></div>
           <div class="result-metrics" id="result-metrics"></div>
-          <p class="tabular" style="margin:2px 0 0;font-size:13px;color:var(--ink-secondary);font-weight:700;line-height:1.45;" id="result-time-sub">タイム 0:24.8</p>
+          <p class="result-tip-pill" id="result-time-sub"></p>
         </div>
 
         <div class="standings-list" id="standings-list"></div>
@@ -3570,7 +3670,11 @@
         diffPicker: document.getElementById('diff-picker'),
         startBtn: document.getElementById('start-btn'),
         resultEyebrow: document.getElementById('result-eyebrow'),
+        resultHeroBox: document.getElementById('result-hero-box'),
+        resultHeroAvatar: document.getElementById('result-hero-avatar'),
+        resultHeroImg: document.getElementById('result-hero-img'),
         resultRank: document.getElementById('result-rank'),
+        resultTimeHero: document.getElementById('result-time-hero'),
         resultTitleBadge: document.getElementById('result-title-badge'),
         resultTimeSub: document.getElementById('result-time-sub'),
         standingsList: document.getElementById('standings-list'),
@@ -4549,6 +4653,7 @@
           marginLabel,
           diffLabel: state.difficulty === 'hard' ? 'むずかしい' : (state.difficulty === 'normal' ? 'ふつう' : 'かんたん'),
           sorted: sorted.map((h, i) => ({
+            id: h.id,
             rank: i + 1,
             name: h.name,
             silk: h.silk,
@@ -4557,8 +4662,28 @@
           }))
         };
 
+        // Pre-generate share PNG card in background so iPhone tap opens Share Sheet synchronously!
+        state.cachedShareFile = null;
+        state.cachedShareDataUrl = null;
+        prepareShareAsset();
+
         ui.resultEyebrow.textContent = isNewBest ? '🎉 NEW RECORD! 自己ベスト更新' : (state.didPhotoFinish ? '📸 写真判定で確定！' : '🏁 芝2,400m 確定');
-        ui.resultRank.textContent = playerRank === 1 ? '🏆 1着 優勝！' : `${playerRank}着！`;
+        if (ui.resultHeroBox) {
+          ui.resultHeroBox.classList.toggle('is-win', playerRank === 1);
+        }
+        if (ui.resultHeroImg && playerHorse) {
+          ui.resultHeroImg.src = playerHorse.portrait;
+          ui.resultHeroImg.alt = playerHorse.name;
+        }
+        if (ui.resultHeroAvatar && playerHorse) {
+          ui.resultHeroAvatar.style.borderColor = playerHorse.silk;
+        }
+        const rankColorMap = { 1: '#D97706', 2: '#EA580C', 3: '#0284C7', 4: '#4F46E5' };
+        ui.resultRank.style.color = rankColorMap[playerRank] || '#1E293B';
+        ui.resultRank.textContent = playerRank === 1 ? '🏆 1着！' : `${playerRank}着！`;
+        if (ui.resultTimeHero) {
+          ui.resultTimeHero.textContent = state.lastResultSummary.timeStr;
+        }
         ui.resultTitleBadge.textContent = funTitle;
         if (ui.resultPbDelta && playerHorse) {
           if (recInfo.isNewCrown) {
@@ -4589,7 +4714,7 @@
               : (playerRank === 1
                 ? '<span class="ib">急坂を乗り切る完璧な</span><span class="ib">末脚とペース配分！</span>'
                 : '<span class="ib">風よけで脚を溜めて</span><span class="ib">残り400mから仕掛けよう！</span>')));
-        ui.resultTimeSub.innerHTML = `<span class="ib">${playerHorse.name}・タイム ${state.lastResultSummary.timeStr}</span> <span class="ib">（${raceTip}）</span>`;
+        ui.resultTimeSub.innerHTML = `💡 ${raceTip}`;
 
         ui.standingsList.innerHTML = '';
         sorted.forEach((h, i) => {
@@ -4947,7 +5072,7 @@
           }
 
           // Find matching horse portrait
-          const hObj = HORSES.find((h) => h.name === row.name);
+          const hObj = typeof row.id === 'number' ? { id: row.id } : HORSE_ROSTER.find((h) => h.name === row.name);
           const mImg = hObj ? portraitImages[hObj.id] : null;
           g.save();
           g.beginPath();
@@ -5011,48 +5136,60 @@
         return c;
       }
 
-      async function shareToX() {
-        const res = state.lastResultSummary;
-        if (!res) return;
+      function buildShareText(res) {
         const pageUrl = (window.location && /^https?:/.test(window.location.href))
           ? window.location.href.split('#')[0]
           : 'https://yohaku-lab-games.github.io/miniature-keiba/';
-
-        // Wait briefly for cute rounded web fonts so canvas renders them cleanly
-        if (document.fonts && document.fonts.ready) {
-          try {
-            await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 450))]);
-          } catch (_) {}
-        }
-
         const gapNum = parseFloat(String(res.marginLabel || '').replace(/[^0-9.]/g, ''));
-        let text = '';
         if (res.rank === 1) {
-          text = `👑 ${res.horse.name}で1着になった！（${res.timeStr}）\n芝2,400mのミニチュア競馬、つい何度も走らせちゃう🐎✨\n\n${pageUrl}\n#ミニチュア競馬`;
-        } else if (!Number.isNaN(gapNum) && gapNum > 0 && gapNum <= 0.45) {
-          text = `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr}）\n1着まであと${res.marginLabel}で惜しかった…！\n\n${pageUrl}\n#ミニチュア競馬`;
-        } else {
-          text = `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr}）\nスマホでそのまま遊べるミニチュア競馬、次は1着ねらう！✨\n\n${pageUrl}\n#ミニチュア競馬`;
+          return `👑 ${res.horse.name}で1着になった！（${res.timeStr}）\n芝2,400mのミニチュア競馬、つい何度も走らせちゃう🐎✨\n\n${pageUrl}\n#ミニチュア競馬`;
         }
-
-        const canvas = buildShareCardCanvas();
-        const fileName = `miniature_keiba_${res.timeStr.replace(/[:.]/g, '-')}.png`;
-        let blob = null;
-        try {
-          blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-        } catch (_) {}
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(() => {});
+        if (!Number.isNaN(gapNum) && gapNum > 0 && gapNum <= 0.45) {
+          return `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr}）\n1着まであと${res.marginLabel}で惜しかった…！\n\n${pageUrl}\n#ミニチュア競馬`;
         }
+        return `🐎 ${res.horse.name}で${res.rank}着！（${res.timeStr}）\nスマホでそのまま遊べるミニチュア競馬、次は1着ねらう！✨\n\n${pageUrl}\n#ミニチュア競馬`;
+      }
 
-        // 1) Mobile / iPhone Safari: native Share Sheet with generated PNG + text directly to X!
-        if (blob && typeof File !== 'undefined' && navigator.share) {
+      function prepareShareAsset() {
+        const res = state.lastResultSummary;
+        if (!res) return;
+        const run = () => {
           try {
-            const file = new File([blob], fileName, { type: 'image/png' });
-            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+            const canvas = buildShareCardCanvas();
+            if (!canvas) return;
+            const fileName = `miniature_keiba_${res.timeStr.replace(/[:.]/g, '-')}.png`;
+            try { state.cachedShareDataUrl = canvas.toDataURL('image/png'); } catch (_) {}
+            canvas.toBlob((blob) => {
+              if (blob && typeof File !== 'undefined') {
+                try {
+                  state.cachedShareFile = new File([blob], fileName, { type: 'image/png' });
+                } catch (_) {}
+              }
+            }, 'image/png');
+          } catch (e) {
+            console.warn('prepareShareAsset error:', e);
+          }
+        };
+        if (document.fonts && document.fonts.ready) {
+          Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]).then(run, run);
+        } else {
+          setTimeout(run, 60);
+        }
+      }
+
+      async function shareToX() {
+        const res = state.lastResultSummary;
+        if (!res) return;
+        const text = buildShareText(res);
+        const fileName = `miniature_keiba_${res.timeStr.replace(/[:.]/g, '-')}.png`;
+
+        // 1) FAST PATH (iPhone Safari / Mobile): call navigator.share SYNCHRONOUSLY before any await!
+        if (state.cachedShareFile && navigator.share) {
+          try {
+            const canShareFiles = !navigator.canShare || navigator.canShare({ files: [state.cachedShareFile] });
+            if (canShareFiles) {
               await navigator.share({
-                files: [file],
+                files: [state.cachedShareFile],
                 title: 'ミニチュア競馬',
                 text
               });
@@ -5064,21 +5201,55 @@
           }
         }
 
-        // 2) Fallback (Desktop PC / non-file-share browsers): download PNG + open X compose directly!
+        // 2) If file wasn't cached yet, build now and try native share / download + X compose
+        let dataUrl = state.cachedShareDataUrl;
+        let blob = null;
         try {
-          const a = document.createElement('a');
-          a.href = canvas.toDataURL('image/png');
-          a.download = fileName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        } catch (_) {}
-        fallbackCopy(text);
+          const canvas = buildShareCardCanvas();
+          if (canvas) {
+            if (!dataUrl) dataUrl = canvas.toDataURL('image/png');
+            blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+          }
+        } catch (err) {
+          console.warn('share card build error:', err);
+        }
+
+        if (blob && typeof File !== 'undefined' && navigator.share) {
+          try {
+            const file = new File([blob], fileName, { type: 'image/png' });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: 'ミニチュア競馬', text });
+              ui.shareToast.innerHTML = '<span class="ib">✅ 記念カードとポスト文を</span><span class="ib">共有しました！</span>';
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        // 3) Fallback (Desktop PC / unsupported browsers): download PNG + copy text + open X compose!
+        if (dataUrl) {
+          try {
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          } catch (_) {}
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
         const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
         try {
           window.open(intentUrl, '_blank', 'noopener');
-        } catch (_) {}
-        ui.shareToast.innerHTML = '<span class="ib">📸 画像を保存して</span><span class="ib">X投稿画面を開きました！</span><span class="ib">画像を添付してポストできます</span>';
+        } catch (_) {
+          window.location.href = intentUrl;
+        }
+        ui.shareToast.innerHTML = '<span class="ib">📸 画像を保存して</span><span class="ib">X投稿画面を開きました！</span>';
       }
 
       function fallbackCopy(text) {
